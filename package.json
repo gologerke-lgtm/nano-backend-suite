@@ -1,0 +1,10 @@
+{
+  "name": "nano-backend-suite",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Zero-Dependency Node.js Backend & DevOps Micro-Suite (REST API + Webhook Worker + CLI Audit)",
+  "scripts": {
+    "test": "node --test packages/*/tests/*.test.js",
+    "audit": "node packages/nano-sys-audit/bin/cli.js"
+  }
+}

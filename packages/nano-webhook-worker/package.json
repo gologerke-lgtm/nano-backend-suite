@@ -1,0 +1,5 @@
+{
+  "name": "nano-webhook-worker",
+  "version": "1.0.0",
+  "scripts": { "start": "node src/worker.js", "test": "node --test tests/worker.test.js" }
+}

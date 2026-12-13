@@ -1,0 +1,7 @@
+{
+  "name": "nano-crypto-kit",
+  "version": "1.0.0",
+  "description": "Zero-dependency Node.js AES-256-GCM, PBKDF2, and TOTP 2FA Toolkit",
+  "main": "src/index.js",
+  "scripts": { "test": "node --test tests/crypto.test.js" }
+}

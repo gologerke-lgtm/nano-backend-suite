@@ -1,0 +1,28 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Nano REST API Starter Kit",
+    "version": "1.2.1",
+    "description": "Zero-dependency Node.js REST API with HS256 JWT auth, rate limiting, and atomic JSON storage."
+  },
+  "paths": {
+    "/": {
+      "get": { "summary": "Interactive HTML API Playground", "responses": { "200": { "description": "HTML Dashboard" } } }
+    },
+    "/health": {
+      "get": { "summary": "Health and uptime check", "responses": { "200": { "description": "OK" } } }
+    },
+    "/auth/token": {
+      "post": { "summary": "Issue signed HS256 Bearer token", "responses": { "200": { "description": "JWT issued" } } }
+    },
+    "/api/items": {
+      "get": { "summary": "List items with status, search, limit, and offset filters", "responses": { "200": { "description": "Paginated items" } } },
+      "post": { "summary": "Create new item", "responses": { "201": { "description": "Item created" } } }
+    },
+    "/api/items/{id}": {
+      "get": { "summary": "Get item by ID", "responses": { "200": { "description": "Item found" } } },
+      "patch": { "summary": "Update item fields", "responses": { "200": { "description": "Item updated" } } },
+      "delete": { "summary": "Delete item by ID", "responses": { "200": { "description": "Item deleted" } } }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "nano-sys-audit",
+  "version": "1.0.0",
+  "bin": { "nano-audit": "./bin/cli.js" },
+  "scripts": { "audit": "node bin/cli.js", "test": "node --test tests/audit.test.js" }
+}

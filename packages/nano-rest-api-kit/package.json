@@ -1,0 +1,18 @@
+{
+  "name": "nano-rest-api-kit",
+  "version": "1.2.1",
+  "description": "Zero-dependency Node.js REST API Starter Kit with HMAC-SHA256 Auth, Rate Limiting & Schema Validation",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test tests/api.test.js",
+    "bench": "node tests/benchmark.js"
+  },
+  "keywords": [
+    "nodejs",
+    "zero-dependency",
+    "rest-api",
+    "starter-kit"
+  ],
+  "license": "MIT"
+}
