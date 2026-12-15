@@ -1,0 +1,12 @@
+{
+  "name": "nano-jwt",
+  "version": "1.0.0",
+  "description": "Zero-dependency jwt implementation in pure Node.js",
+  "main": "jwt.js",
+  "scripts": {
+    "test": "node jwt.test.js"
+  },
+  "keywords": ["nodejs", "zero-dependency", "jwt"],
+  "author": "gologerke-lgtm",
+  "license": "MIT"
+}

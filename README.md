@@ -1,14 +1,26 @@
-# Nano Backend & Security Micro-Suite (v2.0.0)
+# Nano Backend Suite (v1.0.0)
 
-Four production-ready, zero-dependency Node.js systems built exclusively with native Node built-ins.
+A complete, zero-dependency Node.js backend engineering toolkit covering HTTP routing, JWT authentication, rate limiting, connection pooling, state machines, sagas, queues, SQLite/KV persistence, and schema validation.
 
-## Included Deliverables
-1. **`packages/nano-rest-api-kit` (v1.2.1):** Full CRUD REST API with HS256 JWT auth, rate limiter, atomic JSON storage, filtering/pagination, OpenAPI 3.0 spec, and interactive browser playground (`460 req/sec`, `39.82 ms p50`).
-2. **`packages/nano-webhook-worker` (v1.0.0):** HMAC-SHA256 webhook receiver with exponential-backoff retry queue and dead-letter inspection (`GET /dead-letter`).
-3. **`packages/nano-sys-audit` (v1.1.0):** Cross-platform CLI system & security auditor checking memory, disk space, `.env` permissions, and TCP ports with `--json` and `--md` output.
-4. **`packages/nano-crypto-kit` (v1.0.0):** AES-256-GCM authenticated encryption, PBKDF2 password hashing, and RFC 6238 TOTP 2FA generator.
+Built exclusively with native Node.js modules—zero external packages, zero supply-chain bloat, and instant startup.
 
-## Run All Tests
-```bash
-npm test
+## Included Modules
 
+- nano-http: Lightweight zero-dependency HTTP server and router
+- nano-jwt: Native crypto-backed JSON Web Token signing and verification
+- nano-rate-limit: In-memory token-bucket and sliding-window rate limiter
+- nano-pool: Generic async resource and connection pool manager
+- nano-state: Deterministic finite state machine engine
+- nano-saga: Distributed transaction orchestrator with rollback compensation
+- nano-queue: Fast async job queue with concurrency control
+- nanosqlite-api: Minimalist SQLite API wrapper
+- nanokv: Persistent key-value store engine
+- nanoschema: Fast runtime schema validator
+
+## Quick Start
+
+List all included modules:
+    node bin/backend-suite.js
+
+Run verification tests across all bundled modules:
+    npm test

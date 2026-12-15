@@ -1,14 +1,14 @@
 {
   "name": "nano-backend-suite",
-  "version": "2.1.0",
-  "private": true,
-  "description": "Zero-Dependency Node.js Backend & DevOps Micro-Suite (REST API + Webhook Worker + CLI Audit)",
-  "scripts": {
-    "test": "node --test packages/*/tests/*.test.js",
-    "audit": "node packages/nano-sys-audit/bin/cli.js",
-    "suite": "node bin/suite.js"
-  },
+  "version": "1.0.0",
+  "description": "Zero-dependency Node.js Backend Core: HTTP, JWT Auth, Rate Limiting, Connection Pooling, KV/SQLite Storage, Queues, and Schema Validation",
+  "main": "src/index.js",
   "bin": {
-    "nano-suite": "./bin/suite.js"
-  }
+    "backend-suite": "./bin/backend-suite.js"
+  },
+  "scripts": {
+    "start": "node bin/backend-suite.js",
+    "test": "node bin/backend-suite.js --verify"
+  },
+  "license": "Commercial / MIT"
 }

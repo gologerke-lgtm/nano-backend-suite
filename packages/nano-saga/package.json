@@ -1,0 +1,12 @@
+{
+  "name": "nano-saga",
+  "version": "1.0.0",
+  "description": "Zero-dependency saga implementation in pure Node.js",
+  "main": "saga.js",
+  "scripts": {
+    "test": "node saga.test.js"
+  },
+  "keywords": ["nodejs", "zero-dependency", "saga"],
+  "author": "gologerke-lgtm",
+  "license": "MIT"
+}

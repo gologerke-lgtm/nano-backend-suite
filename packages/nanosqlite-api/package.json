@@ -1,0 +1,13 @@
+{
+  "name": "nanosqlite-api",
+  "version": "1.0.0",
+  "description": "Zero-dependency Node.js + node:sqlite REST API starter kit with migrations, JWT auth, and CRUD",
+  "main": "index.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": ["sqlite", "rest-api", "jwt", "starter-kit", "boilerplate", "zero-dependency"],
+  "author": "gologerke-lgtm",
+  "license": "MIT"
+}

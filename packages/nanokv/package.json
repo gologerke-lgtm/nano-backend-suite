@@ -1,0 +1,16 @@
+{
+  "name": "nanokv",
+  "version": "1.0.0",
+  "description": "Zero-dependency persistent Node.js key-value and TTL cache engine with AOF compaction",
+  "main": "index.js",
+  "bin": {
+    "nanokv": "./bin/nanokv.js"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "bench": "node benchmark.js"
+  },
+  "keywords": ["key-value", "cache", "ttl", "aof", "database", "zero-dependency"],
+  "author": "gologerke-lgtm",
+  "license": "MIT"
+}

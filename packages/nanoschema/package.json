@@ -1,0 +1,13 @@
+{
+  "name": "nanoschema",
+  "version": "1.0.0",
+  "description": "Zero-dependency Node.js runtime schema validator, type coercer, and JSON Schema exporter",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "bench": "node benchmark.js"
+  },
+  "keywords": ["validation", "schema", "json-schema", "parser", "zero-dependency"],
+  "author": "gologerke-lgtm",
+  "license": "MIT"
+}

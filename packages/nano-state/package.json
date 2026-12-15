@@ -1,0 +1,12 @@
+{
+  "name": "nano-state",
+  "version": "1.0.0",
+  "description": "Zero-dependency state implementation in pure Node.js",
+  "main": "state.js",
+  "scripts": {
+    "test": "node state.test.js"
+  },
+  "keywords": ["nodejs", "zero-dependency", "state"],
+  "author": "gologerke-lgtm",
+  "license": "MIT"
+}
