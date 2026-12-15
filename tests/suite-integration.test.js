@@ -4,10 +4,8 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const net = require('node:net');
 const {
-  NanoRawHttpServer,
+  NanoApp,
   signJWT,
-  verifyJWT,
-  TokenBucketLimiter,
   s,
   NanoKV,
   NanoStateMachine,
@@ -26,9 +24,8 @@ function sendRawHttp(port, rawRequest) {
   });
 }
 
-test('End-to-end backend stack: NanoRawHttpServer + JWT + RateLimiter + Schema + NanoKV + StateMachine', async (t) => {
+test('NanoApp full stack: JWT + RateLimit + Schema + NanoKV + StateMachine + params', async (t) => {
   const SECRET = 'suite-integration-secret';
-  const limiter = new TokenBucketLimiter({ capacity: 2, refillRate: 0.1 });
   const store = new NanoKV();
   const orderSchema = s.object({
     orderId: s.string().min(3),
@@ -37,60 +34,58 @@ test('End-to-end backend stack: NanoRawHttpServer + JWT + RateLimiter + Schema +
 
   const fsm = new NanoStateMachine({
     initial: 'PENDING',
-    transitions: {
-      PENDING: { PAY: 'PAID' },
-      PAID: { SHIP: 'SHIPPED' },
+    states: {
+      PENDING: { on: { PAY: 'PAID' } },
+      PAID: { on: { SHIP: 'SHIPPED' } },
     },
   });
 
-  const server = new NanoRawHttpServer(async (req) => {
-    const auth = req.headers['authorization'] || '';
-    const token = auth.startsWith('Bearer ') ? auth.slice(7) : '';
-    const verified = verifyJWT(token, SECRET);
-    if (!verified || !verified.valid) {
-      return { statusCode: 401, body: JSON.stringify({ error: 'Unauthorized' }) };
-    }
+  const app = new NanoApp();
+  app.use(NanoApp.jwtAuth(SECRET));
+  app.use(NanoApp.rateLimit({ capacity: 5, refillRate: 1 }));
 
-    const userKey = verified.payload.sub || 'anon';
-    if (!limiter.consume(userKey, 1).allowed) {
-      return { statusCode: 429, body: JSON.stringify({ error: 'Rate limit exceeded' }) };
-    }
-
-    const payload = JSON.parse(req.body || '{}');
-    const parsed = orderSchema.safeParse(payload);
-    if (!parsed.success) {
-      return { statusCode: 400, body: JSON.stringify({ error: 'Validation failed' }) };
-    }
-
-    fsm.transition('PAY');
-    store.set(parsed.data.orderId, { ...parsed.data, status: fsm.state });
-
-    return {
-      statusCode: 201,
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(store.get(parsed.data.orderId)),
-    };
+  app.post('/orders', NanoApp.validateBody(orderSchema), async (ctx) => {
+    fsm.send('PAY');
+    const record = { ...ctx.body, owner: ctx.user.sub, status: fsm.current };
+    store.set(record.orderId, record);
+    return ctx.json(201, record);
   });
 
-  await server.listen(0, '127.0.0.1');
-  const { port } = server.server.address();
-  t.after(() => server.close());
+  app.get('/orders/:id', async (ctx) => {
+    const found = store.get(ctx.params.id);
+    if (!found) return ctx.json(404, { error: 'Order not found' });
+    return ctx.json(200, found);
+  });
+
+  const addr = await app.listen(0, '127.0.0.1');
+  t.after(() => app.close());
 
   const token = signJWT({ sub: 'user-42' }, SECRET);
   const body = JSON.stringify({ orderId: 'ORD-100', amount: 49.99 });
-  const rawReq = [
+
+  const postRes = await sendRawHttp(addr.port, [
     'POST /orders HTTP/1.1',
-    `Host: 127.0.0.1:${port}`,
+    `Host: 127.0.0.1:${addr.port}`,
     `Authorization: Bearer ${token}`,
     'Content-Type: application/json',
     `Content-Length: ${Buffer.byteLength(body)}`,
     'Connection: close',
     '',
     body,
-  ].join('\r\n');
+  ].join('\r\n'));
 
-  const res1 = await sendRawHttp(port, rawReq);
-  assert.match(res1, /201 Created/);
-  assert.match(res1, /"status":"PAID"/);
-  assert.equal(store.get('ORD-100').amount, 49.99);
+  assert.match(postRes, /201 Created/);
+  assert.match(postRes, /"status":"PAID"/);
+
+  const getRes = await sendRawHttp(addr.port, [
+    'GET /orders/ORD-100 HTTP/1.1',
+    `Host: 127.0.0.1:${addr.port}`,
+    `Authorization: Bearer ${token}`,
+    'Connection: close',
+    '',
+    '',
+  ].join('\r\n'));
+
+  assert.match(getRes, /200 OK/);
+  assert.match(getRes, /"owner":"user-42"/);
 });

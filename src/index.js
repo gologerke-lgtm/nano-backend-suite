@@ -1,5 +1,6 @@
 'use strict';
 
+const { NanoApp } = require('./app');
 const http = require('../packages/nano-http/http');
 const jwt = require('../packages/nano-jwt/jwt');
 const rateLimit = require('../packages/nano-rate-limit/src/limiter');
@@ -11,6 +12,7 @@ const saga = require('../packages/nano-saga/saga');
 const state = require('../packages/nano-state/state');
 
 module.exports = {
+  NanoApp,
   ...http,
   ...jwt,
   ...rateLimit,
